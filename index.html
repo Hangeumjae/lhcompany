@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(주)이한컴퍼니 | 원스톱 경영·개원·AI 컨설팅</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --sky: #eff6ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--sky);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--navy);
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--blue); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #172554 100%);
+      color: #fff;
+      padding: 96px 0 88px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 660px;
+      margin-bottom: 34px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .alt { background: var(--bg-alt); }
+    .sec-head { margin-bottom: 44px; }
+    .sec-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .sec-desc { color: var(--muted); max-width: 620px; }
+
+    /* Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+    .card-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Process */
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .step-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .step-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Contact */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .contact-info p { color: var(--muted); margin-bottom: 24px; }
+    .info-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      font-size: 0.92rem;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { font-weight: 700; color: var(--navy); }
+
+    form.contact-form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--blue); }
+    .check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      background: var(--bg-alt);
+    }
+    .check-pill input { width: auto; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 44px 0;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-brand { color: #fff; font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 100;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-4, .contact-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        (주)이한컴퍼니
+        <span class="logo-badge">LHCompany</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">사업영역</a>
+        <a href="#process">진행방식</a>
+        <a href="#strengths">핵심강점</a>
+        <a href="#contact" class="nav-cta">상담 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag">핵심 전략 · 전문 파트너 협업 · AI 구독 솔루션</span>
+      <h1>우리는 큰 틀만 보고 집중합니다.<br />실행은 파트너와 AI 시스템이 완성합니다</h1>
+      <p>
+        사업의 성패를 가르는 핵심 부동산·인재 연결에 집중하고, 인테리어·세무 등 전문 영역은 검증된 파트너사로 연결합니다.
+        반복되는 실무는 맞춤형 AI 시스템 구축 및 구독 서비스로 가장 효율적인 성장을 지원합니다.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">무료 맞춤 상담 신청</a>
+        <a href="#services" class="btn btn-ghost">사업 영역 살펴보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">OUR SERVICES</div>
+        <h2 class="sec-title">핵심 집중 · 파트너 협업 · AI 구독의 3축 모델</h2>
+        <p class="sec-desc">사업의 큰 그림과 핵심 연결에 집중하고, 전문 영역은 협업으로, 지속적인 실무 지원은 AI 구독으로 완성합니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01 · CORE STRATEGY</div>
+          <h3>핵심 부동산 · 인재 매칭</h3>
+          <p>입지 선정과 핵심 인재 헤드헌팅처럼 사업의 방향을 좌우하는 중요한 의사결정과 연결을 직접 주도합니다.</p>
+          <div class="tag-list">
+            <span class="tag">핵심 부동산 매칭</span>
+            <span class="tag">핵심 인재 헤드헌팅</span>
+            <span class="tag">전략적 협업 프로젝트</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num">02 · PARTNER NETWORK</div>
+          <h3>전문 파트너 인계 및 컨설팅</h3>
+          <p>인테리어·세무 등 전문 시공·자문 영역은 검증된 파트너사로 인계하고, 조직·인사·교육 체계를 함께 설계합니다.</p>
+          <div class="tag-list">
+            <span class="tag">인테리어 파트너 인계</span>
+            <span class="tag">세무 파트너 인계</span>
+            <span class="tag">인사관리·직원 교육</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num">03 · AI SUBSCRIPTION</div>
+          <h3>AI 시스템 구축 · 구독 서비스</h3>
+          <p>일회성 셋팅에 그치지 않고, 병·의원 및 기업 실무에 맞춘 AI 워크플로우를 구축하고 월 구독으로 지속 관리합니다.</p>
+          <div class="tag-list">
+            <span class="tag">AI 업무 설계·셋팅</span>
+            <span class="tag">월 구독형 유지·고도화</span>
+            <span class="tag">임직원 AI 실무 교육</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">PROCESS</div>
+        <h2 class="sec-title">체계적인 4단계 협업 프로세스</h2>
+        <p class="sec-desc">현황 진단부터 파트너 연결, 사후 정착까지 전 과정을 투명하게 관리합니다.</p>
+      </div>
+      <div class="grid-4">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>현황 및 니즈 진단</h4>
+          <p>개원·사업 단계와 현재 가장 시급한 과제를 1:1로 파악합니다.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>맞춤형 로드맵 설계</h4>
+          <p>직접 수행 영역과 전문 파트너 연계 범위를 명확히 설계합니다.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>실행 및 파트너 인계</h4>
+          <p>부동산·인테리어·세무 인계 및 HR·AI 셋팅을 신속하게 진행합니다.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>현장 정착 및 팔로업</h4>
+          <p>직원 교육과 운영 피드백을 통해 시스템이 안착할 때까지 챙깁니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="strengths">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">WHY LHCompany</div>
+        <h2 class="sec-title">(주)이한컴퍼니가 선택받는 이유</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>원스톱 통합 조율</h3>
+          <p>부동산, 인테리어, 세무, 인사를 따로 알아보는 시간과 커뮤니케이션 비용을 대폭 줄여드립니다.</p>
+        </div>
+        <div class="card">
+          <h3>검증된 파트너 네트워크</h3>
+          <p>각 분야의 실무 경험이 풍부한 전문 협업사와 연계하여 초기 리스크를 최소화합니다.</p>
+        </div>
+        <div class="card">
+          <h3>인사 + AI 실무 결합</h3>
+          <p>사람(HR·교육)과 기술(AI 셋팅)을 함께 설계해 일회성 자문이 아닌 실제 생산성 향상으로 이어집니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="container contact-wrap">
+      <div class="contact-info">
+        <div class="sec-eyebrow">CONTACT US</div>
+        <h3>필요한 영역만 골라<br />가볍게 상담해 보세요</h3>
+        <p>사업 초기 셋업부터 인사·교육·AI 도입까지, 현재 상황에 맞는 현실적인 실행안을 안내해 드립니다.</p>
+        <div class="info-box">
+          <div class="info-row"><span class="info-label">회사명</span><span>(주)이한컴퍼니</span></div>
+          <div class="info-row"><span class="info-label">이메일</span><span>oksaba0719@gmail.com</span></div>
+          <div class="info-row"><span class="info-label">활동 권역</span><span>천안 · 수도권 및 전국 협업</span></div>
+        </div>
+      </div>
+      <form class="contact-form" id="inquiryForm">
+        <div class="form-group">
+          <label>관심 분야 (복수 선택 가능)</label>
+          <div class="check-grid">
+            <label class="check-pill"><input type="checkbox" value="핵심 부동산 중개" /> 핵심 부동산 중개</label>
+            <label class="check-pill"><input type="checkbox" value="인재 헤드헌팅" /> 인재 헤드헌팅</label>
+            <label class="check-pill"><input type="checkbox" value="인테리어·세무 파트너 인계" /> 인테리어·세무 인계</label>
+            <label class="check-pill"><input type="checkbox" value="인사·직원 교육 컨설팅" /> 인사·직원 교육</label>
+            <label class="check-pill"><input type="checkbox" value="AI 구축·구독 서비스" /> AI 구축·구독</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="name">성함 / 병원(기업)명</label>
+          <input id="name" type="text" placeholder="예: 홍길동 / OO의원" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">연락처</label>
+          <input id="phone" type="tel" placeholder="예: 010-0000-0000" required />
+        </div>
+        <div class="form-group">
+          <label for="message">문의 내용</label>
+          <textarea id="message" rows="4" placeholder="현재 고민 중이신 부분이나 희망 일정을 편하게 적어 주세요."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">상담 요청 보내기 (시안 테스트)</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">(주)이한컴퍼니 (LHCompany Inc.)</div>
+        <div>대표자: 한금재 | 문의: oksaba0719@gmail.com</div>
+      </div>
+      <div>© 2026 LHCompany. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">상담 요청 시안이 정상 동작합니다! 실제 배포 시 메일/폼과 연결됩니다.</div>
+
+  <script>
+    document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3500);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
